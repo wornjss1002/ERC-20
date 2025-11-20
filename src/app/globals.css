@@ -1,26 +1,135 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --animate-fade-in: fade-in 0.5s ease-out;
+  --animate-slide-up: slide-up 0.4s ease-out;
+  
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes slide-up {
+    from { transform: translateY(10px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+}
+
+:root {
+  /* 라이트 모드: 약간의 차가운 톤을 섞어 깨끗한 느낌 */
+  --background: #f8fafc; /* Slate-50 */
+  --foreground: #0f172a; /* Slate-900 */
+  --card-bg: rgba(255, 255, 255, 0.8);
+  --card-border: rgba(226, 232, 240, 0.8);
+  --primary: #4f46e5; /* Indigo-600 */
+  --primary-hover: #4338ca;
+  --input-bg: #ffffff;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* 다크 모드: 깊은 남색 배경으로 고급스러움 강조 */
+    --background: #020617; /* Slate-950 */
+    --foreground: #f8fafc; /* Slate-50 */
+    --card-bg: rgba(30, 41, 59, 0.7); /* Slate-800 with opacity */
+    --card-border: rgba(51, 65, 85, 0.5);
+    --primary: #6366f1; /* Indigo-500 */
+    --primary-hover: #818cf8;
+    --input-bg: rgba(15, 23, 42, 0.6);
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  /* 은은한 배경 그라데이션 추가 */
+  background-image: 
+    radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 100% 0%, rgba(168, 85, 247, 0.1) 0%, transparent 50%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- 컴포넌트 스타일 --- */
+
+/* 카드: 유리 질감(Glassmorphism) 효과 적용 */
+.dapp-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  @apply rounded-2xl backdrop-blur-md shadow-sm p-6;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dapp-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.1);
+  border-color: var(--primary);
+}
+
+/* 입력창: 포커스 시 부드러운 링 효과 */
+.dapp-input {
+  background: var(--input-bg);
+  border: 1px solid var(--card-border);
+  color: var(--foreground);
+  @apply rounded-xl px-4 py-3 w-full outline-none transition-all duration-200;
+}
+
+.dapp-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15); /* Indigo glow */
+}
+
+.dapp-input::placeholder {
+  @apply text-slate-400;
+}
+
+/* 주소 표시: 코드 블록 느낌 강화 */
+.address-code {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  background: rgba(99, 102, 241, 0.1); /* Primary color tint */
+  color: var(--primary);
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  @apply px-3 py-2 rounded-lg text-sm break-all cursor-pointer transition-colors;
+}
+
+.address-code:hover {
+  background: rgba(99, 102, 241, 0.15);
+}
+
+/* 유틸리티 클래스 */
+.muted {
+  @apply text-slate-500 dark:text-slate-400 text-sm;
+}
+
+.address-row {
+  @apply flex gap-3 items-center flex-wrap;
+}
+
+.address-actions {
+  @apply flex gap-2 items-center mt-2 sm:mt-0;
+}
+
+/* 버튼 스타일 (새로 추가) */
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  @apply px-4 py-2 rounded-xl font-medium transition-all duration-200 shadow-lg shadow-indigo-500/30;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -4px rgba(99, 102, 241, 0.5);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.small-btn {
+  @apply text-xs px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors;
 }
